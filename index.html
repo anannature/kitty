@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For น้องคิตตี้คนสวย 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;font-family:'Prompt',sans-serif}
+
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#ffd1ff,#ffdde1);
+  background-size:400% 400%;
+  animation:bgMove 12s ease infinite;
+  position:relative;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* SOFT FLOATING HEARTS (Intro + Card) */
+.soft-hearts{
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:0;
+}
+
+.soft-heart{
+  position:absolute;
+  bottom:-20px;
+  opacity:0.25;
+  animation:softFloat linear infinite;
+}
+
+@keyframes softFloat{
+  from{transform:translateY(0) scale(1)}
+  to{transform:translateY(-110vh) scale(1.2)}
+}
+
+/* INTRO */
+.intro{
+  position:relative;
+  text-align:center;
+  color:white;
+  z-index:2;
+}
+
+.heart{
+  font-size:120px;
+  cursor:pointer;
+  color:#ff1e4d;
+  text-shadow:
+    0 0 20px rgba(255,0,80,0.9),
+    0 0 40px rgba(255,0,80,0.7),
+    0 0 80px rgba(255,0,80,0.5);
+  animation:pulse 1.6s infinite;
+  transition:transform .3s ease, left .4s ease, top .4s ease;
+  position:relative;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.1)}
+}
+
+.bounce{
+  animation:bounce .4s;
+}
+
+@keyframes bounce{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.4)}
+  100%{transform:scale(1)}
+}
+
+.intro-text{
+  margin-top:20px;
+  font-size:20px;
+  transition:opacity .3s ease;
+}
+
+/* CARD */
+.card{
+  display:none;
+  position:relative;
+  z-index:2;
+  background:rgba(255,255,255,0.2);
+  backdrop-filter:blur(15px);
+  padding:30px;
+  border-radius:25px;
+  max-width:360px;
+  text-align:center;
+  color:white;
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+.card.show{
+  display:block;
+  animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(.8)}
+  to{opacity:1;transform:scale(1)}
+}
+
+#text{transition:opacity .3s ease;}
+
+button{
+  margin-top:20px;
+  padding:10px 22px;
+  border:none;
+  border-radius:999px;
+  background:linear-gradient(135deg,#ff5f6d,#ffc371);
+  color:white;
+  cursor:pointer;
+}
+
+/* FINAL */
+.final{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  color:white;
+  font-size:28px;
+  opacity:0;
+  pointer-events:none;
+  background:linear-gradient(-45deg,#ff0844,#ffb199,#ff416c,#ff4b2b);
+  background-size:400% 400%;
+  animation:finalBG 8s ease infinite;
+  overflow:hidden;
+  z-index:5;
+}
+
+@keyframes finalBG{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.final.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.final-text{
+  animation:zoomIn 1.2s ease forwards;
+  text-shadow:
+    0 0 25px rgba(255,255,255,1),
+    0 0 50px rgba(255,200,200,0.8),
+    0 0 80px rgba(255,0,80,0.8);
+}
+
+@keyframes zoomIn{
+  from{transform:scale(.4);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.floatHeart{
+  position:absolute;
+  bottom:-20px;
+  animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(0)}
+  to{transform:translateY(-110vh)}
+}
+</style>
+</head>
+<body>
+
+<div class="soft-hearts" id="softHearts"></div>
+
+<div class="intro" id="intro">
+  <div class="heart" id="heart">❤️</div>
+  <div class="intro-text" id="introText">
+    สวัสดีน้องคิตตี้ 😊<br>
+    พี่มีอะไรให้ดูด้วยครับ
+  </div>
+</div>
+
+<div class="card" id="card">
+  <div id="text">
+    5555 กดมาจริงด้วย
+  </div>
+  <button id="btn">กดต่อ 🤍</button>
+</div>
+
+<div class="final" id="final">
+  <div class="final-text">
+    จีบแล้วนะครับ 🤍<br>
+    
+  </div>
+</div>
+
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2c1e5f9a85.mp3?filename=romantic-ambient-11376.mp3">
+</audio>
+
+<script>
+// soft floating hearts
+const softContainer=document.getElementById("softHearts");
+for(let i=0;i<25;i++){
+  const h=document.createElement("div");
+  h.className="soft-heart";
+  h.innerText=Math.random()>0.5?"❤️":"🤍";
+  h.style.left=Math.random()*100+"%";
+  h.style.fontSize=(12+Math.random()*18)+"px";
+  h.style.animationDuration=(8+Math.random()*8)+"s";
+  h.style.animationDelay=Math.random()*5+"s";
+  softContainer.appendChild(h);
+}
+
+// intro logic
+let introStep=0;
+const heart=document.getElementById("heart");
+const introText=document.getElementById("introText");
+const intro=document.getElementById("intro");
+const card=document.getElementById("card");
+const bgm=document.getElementById("bgm");
+
+heart.addEventListener("click",()=>{
+  heart.classList.add("bounce");
+  setTimeout(()=>heart.classList.remove("bounce"),400);
+
+  if(introStep===0){
+    introText.style.opacity=0;
+    setTimeout(()=>{
+      introText.innerHTML="จริงๆ พี่อยากบอกว่า…";
+      introText.style.opacity=1;
+    },300);
+
+    heart.style.left=(Math.random()*80-40)+"px";
+    heart.style.top=(Math.random()*50-25)+"px";
+
+    introStep++;
+  }else{
+    intro.style.display="none";
+    card.classList.add("show");
+    bgm.play().catch(()=>{});
+  }
+});
+
+// card logic
+const texts=[
+  "จะมาขอยื่นใบสมัคร",
+  "จะมาขอฝึกงานในตำแหน่งหวานใจ",
+  "เอ้ย..ตำแหน่งคนคอยดูแลเอาใจใส่",
+  "ไม่ทราบว่าน้องคิตตี้พอจะมีตำแหน่งว่างบ้างไหม 😊🤍"
+];
+
+let step=0;
+const textEl=document.getElementById("text");
+const btn=document.getElementById("btn");
+const finalScreen=document.getElementById("final");
+
+btn.addEventListener("click",()=>{
+  step++;
+  if(step<texts.length){
+    textEl.style.opacity=0;
+    setTimeout(()=>{
+      textEl.innerText=texts[step];
+      textEl.style.opacity=1;
+    },300);
+  }else{
+    showFinal();
+  }
+});
+
+function showFinal(){
+  finalScreen.classList.add("show");
+
+  for(let i=0;i<60;i++){
+    let h=document.createElement("div");
+    h.className="floatHeart";
+    h.innerText="❤️";
+    h.style.left=Math.random()*100+"%";
+    h.style.fontSize=(20+Math.random()*50)+"px";
+    h.style.animationDuration=(4+Math.random()*6)+"s";
+    finalScreen.appendChild(h);
+  }
+}
+</script>
+</body>
+</html>
